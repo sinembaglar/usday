@@ -169,7 +169,8 @@ export default function SettingsSheet({
     <div className="settings">
       <h3>{t('Ayarlar', 'Settings')}</h3>
 
-      {billing?.enabled && me && (
+      {/* Admins see UsDay+ before billing is switched on, so purchases can be tried in TestFlight */}
+      {(billing?.enabled || admin) && me && (
         <SubscriptionSettings
           billing={billing}
           me={me}
