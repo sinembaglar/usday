@@ -27,6 +27,7 @@ const LANGUAGES = [
 export default function SettingsSheet({
   me,
   admin,
+  billingPreview,
   connections,
   members,
   connectionActions,
@@ -169,8 +170,9 @@ export default function SettingsSheet({
     <div className="settings">
       <h3>{t('Ayarlar', 'Settings')}</h3>
 
-      {/* Admins see UsDay+ before billing is switched on, so purchases can be tried in TestFlight */}
-      {(billing?.enabled || admin) && me && (
+      {/* Before billing is switched on, admins and the store review account still see UsDay+, so
+          purchases can be tried in TestFlight and by App Review */}
+      {(billing?.enabled || billingPreview) && me && (
         <SubscriptionSettings
           billing={billing}
           me={me}

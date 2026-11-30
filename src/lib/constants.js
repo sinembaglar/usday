@@ -160,6 +160,9 @@ export const WISH_CATEGORIES = {
 
 export const SURPRISE_COLOR = '#C49A45'
 
+// The App Store / Google Play review account (scripts/demo.mjs).
+export const DEMO_EMAIL = 'demo@usday.app'
+
 export const DEFAULT_TEASER = t('O günü boş tut, sana bir sürprizim var 💌', 'Keep that day free, I have a surprise for you 💌')
 
 export const UNKNOWN_PERSON = { name: t('Biri', 'Someone'), short: '?', color: '#9c8f96' }

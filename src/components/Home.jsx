@@ -88,7 +88,7 @@ const VIEW_KEY = 'usday:view'
 const PEOPLE_KEY = 'usday:people'
 const INVITE_SENT_KEY = 'usday:invite-sent'
 
-export default function Home({ userId }) {
+export default function Home({ userId, reviewer }) {
   const [connections, setConnections] = useState(null)
   const [members, setMembers] = useState({})
   const [events, setEvents] = useState([])
@@ -1329,6 +1329,7 @@ export default function Home({ userId }) {
             <SettingsSheet
               me={members[userId]}
               admin={admin}
+              billingPreview={admin || reviewer}
               shares={shares}
               onSharesChanged={() => reload()}
               onFeedback={() => setSheet({ type: 'feedback' })}

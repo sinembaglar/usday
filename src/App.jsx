@@ -8,6 +8,7 @@ import { hideSplash, isNative, statusBarText } from './lib/native'
 import { isDark } from './lib/theme'
 import { syncLanguage } from './lib/api'
 import { startPurchases } from './lib/purchases'
+import { DEMO_EMAIL } from './lib/constants'
 
 const RETURNING_KEY = 'usday:returning'
 
@@ -75,5 +76,5 @@ export default function App() {
   if (recovering) return <NewPasswordScreen onDone={() => setRecovering(false)} />
   if (!session && screen === 'landing') return <Landing onStart={() => go('signup')} onLogin={() => go('login')} />
   if (!session) return <AuthScreen key={screen} initialMode={screen} onBack={firstScreen() === 'landing' ? () => go('landing') : null} />
-  return <Home userId={session.user.id} />
+  return <Home userId={session.user.id} reviewer={session.user.email === DEMO_EMAIL} />
 }
