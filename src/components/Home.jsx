@@ -124,31 +124,40 @@ export default function Home({ userId, reviewer }) {
   }, [userId])
 
   // Opening the app (or coming back to it) counts as seeing everything: clears the icon badge.
+  // A dropped connection (often the first request after the phone wakes the app) is tried again a few
+  // times, a little later each time, so what was just made (say, a new invitation) still shows up.
   const reload = useCallback(
     async ({ markAsSeen = false } = {}) => {
-      try {
-        const [data, bill] = await Promise.all([loadEverything(userId), loadBilling().catch(() => null)])
-        if (bill) setBilling(bill)
-        setConnections(data.connections)
-        setMembers(data.members)
-        setEvents(data.events)
-        setTemplates(data.templates)
-        setWishes(data.wishes)
-        setSharedPlans(data.sharedPlans)
-        setShares({ byMe: data.sharesByMe, withMe: data.sharesWithMe })
-        setUnread(data.unreadNotifications)
-        if (markAsSeen) {
-          setSeenAt(data.members[userId]?.lastSeenAt ?? null)
-          await markSeen()
-          // The icon shows what is still unread in the app's inbox.
-          const badge = data.unreadNotifications
-            ? navigator.setAppBadge?.(data.unreadNotifications)
-            : navigator.clearAppBadge?.()
-          badge?.catch(() => {})
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const [data, bill] = await Promise.all([loadEverything(userId), loadBilling().catch(() => null)])
+          if (bill) setBilling(bill)
+          setConnections(data.connections)
+          setMembers(data.members)
+          setEvents(data.events)
+          setTemplates(data.templates)
+          setWishes(data.wishes)
+          setSharedPlans(data.sharedPlans)
+          setShares({ byMe: data.sharesByMe, withMe: data.sharesWithMe })
+          setUnread(data.unreadNotifications)
+          if (markAsSeen) {
+            setSeenAt(data.members[userId]?.lastSeenAt ?? null)
+            await markSeen()
+            // The icon shows what is still unread in the app's inbox.
+            const badge = data.unreadNotifications
+              ? navigator.setAppBadge?.(data.unreadNotifications)
+              : navigator.clearAppBadge?.()
+            badge?.catch(() => {})
+          }
+          return
+        } catch (err) {
+          if (attempt === 0) {
+            reportError('load', err)
+            setToast(t('Bağlantı sorunu, birazdan tekrar deneyeceğim', 'Connection problem, trying again in a moment'))
+          }
+          if (attempt === 3) return
+          await new Promise((resolve) => setTimeout(resolve, 2000 * (attempt + 1)))
         }
-      } catch (err) {
-        reportError('load', err)
-        setToast(t('Bağlantı sorunu, birazdan tekrar deneyeceğim', 'Connection problem, trying again in a moment'))
       }
     },
     [userId],
