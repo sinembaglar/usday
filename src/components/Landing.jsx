@@ -3,7 +3,7 @@ import { RELATIONS } from '../lib/constants'
 import { RELATION_ICONS } from '../lib/icons'
 import { isEn, t } from '../lib/i18n'
 import { pageUrl } from '../lib/native'
-import { PRICE, TRIAL_DAYS } from '../lib/prices'
+import { FREE_MONTHS, PRICE, TRIAL_DAYS } from '../lib/prices'
 
 // Until the store apps are out, UsDay is free on the web; the prices below start with them.
 const STORES_LIVE = false
@@ -280,7 +280,7 @@ export default function Landing({ onStart, onLogin }) {
               <div>
                 <span>{t('Yıllık', 'Yearly')}</span>
                 <b>{PRICE.yearly}</b>
-                <small>{t(`Ayda ${PRICE.yearlyPerMonth} · 5 ay bedava`, `${PRICE.yearlyPerMonth} a month · 5 months free`)}</small>
+                <small>{t(`Ayda ${PRICE.yearlyPerMonth} · ${FREE_MONTHS} ay bedava`, `${PRICE.yearlyPerMonth} a month · ${FREE_MONTHS} months free`)}</small>
               </div>
               <div>
                 <span>{t('Aylık', 'Monthly')}</span>

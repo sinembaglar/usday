@@ -7,7 +7,10 @@ export const TRIAL_DAYS = 14
 const inTurkey = !isEn || timeZone() === 'Europe/Istanbul'
 const PLANS = inTurkey
   ? { currency: 'TRY', yearly: 399.9, monthly: 59.9, yearlyPerMonth: 33.33 }
-  : { currency: 'USD', yearly: 39.99, monthly: 5.99, yearlyPerMonth: 3.33 }
+  : { currency: 'USD', yearly: 39.99, monthly: 6.99, yearlyPerMonth: 3.33 }
+
+// "5 ay bedava": how many months of the monthly price the yearly plan saves (5 in lira, 6 in dollars).
+export const FREE_MONTHS = Math.floor(12 - PLANS.yearly / PLANS.monthly)
 
 // "399,90 TL" in Turkish; "$39.99" or "TRY 399.90" in English.
 const money = (amount) =>

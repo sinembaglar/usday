@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import { CalendarHeart, Gift, KeyRound, RotateCcw, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { pageUrl } from '../lib/native'
 import { locale, t } from '../lib/i18n'
-import { PRICE, TRIAL_DAYS } from '../lib/prices'
+import { FREE_MONTHS, PRICE, TRIAL_DAYS } from '../lib/prices'
 import { buy, canBuy, loadPlans, restore } from '../lib/purchases'
 
 // Without the store (the web, or before the store is set up) the prices UsDay+ starts with are shown.
 const FALLBACK = {
   yearly: { price: PRICE.yearly, perMonth: PRICE.yearlyPerMonth, trialDays: TRIAL_DAYS },
   monthly: { price: PRICE.monthly, trialDays: TRIAL_DAYS },
-  freeMonths: 5,
+  freeMonths: FREE_MONTHS,
 }
 
 // UsDay+: one subscription opens the shared calendar for the subscriber and the people they are connected
