@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon for notifications: the logo's two speech bubbles in one colour (Android only uses
+     the shape). The front bubble has the month dots and the heart cut out. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group
+        android:scaleX="0.92"
+        android:scaleY="0.92"
+        android:translateX="4"
+        android:translateY="2.5">
+        <path
+            android:pathData="M44 12 H76 Q88 12 88 24 V40 Q88 52 76 52 H74 L80 62 L64 52 H44 Q32 52 32 40 V24 Q32 12 44 12 Z"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M26 36 H58 Q70 36 70 48 V70 Q70 82 58 82 H34 L22 91 L24 81 Q12 78 12 68 V48 Q12 36 26 36 Z
+                M22.2 52 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0 Z
+                M37.2 52 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0 Z
+                M52.2 52 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0 Z
+                M22.2 66 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0 Z
+                M37.2 66 a3.8 3.8 0 1 0 7.6 0 a3.8 3.8 0 1 0 -7.6 0 Z
+                M56 70.12 C51.24 67.06 47.16 64 47.16 60.6 C47.16 57.54 49.54 55.84 51.92 55.84
+                C53.96 55.84 55.32 57.2 56 58.9 C56.68 57.2 58.04 55.84 60.08 55.84
+                C62.46 55.84 64.84 57.54 64.84 60.6 C64.84 64 60.76 67.06 56 70.12 Z" />
+    </group>
+</vector>

@@ -276,8 +276,14 @@ export default function Home({ userId, reviewer }) {
       openLink(e.data.url)
       forgetLink()
     }
+    // The store app's notifications (Apple / Google) say the same through a window event.
+    const onAppOpen = (e) => onMessage({ data: { type: 'open', url: e.detail } })
     navigator.serviceWorker?.addEventListener('message', onMessage)
-    return () => navigator.serviceWorker?.removeEventListener('message', onMessage)
+    window.addEventListener('usday:open', onAppOpen)
+    return () => {
+      navigator.serviceWorker?.removeEventListener('message', onMessage)
+      window.removeEventListener('usday:open', onAppOpen)
+    }
   }, [reload, openLink])
 
   // People ---------------------------------------------------------------------

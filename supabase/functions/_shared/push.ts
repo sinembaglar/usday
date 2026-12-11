@@ -1,6 +1,7 @@
 import webpush from 'npm:web-push@3.6.7'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { asLang, formatDay, type Lang } from './i18n.ts'
+import { sendApns, sendFcm } from './native.ts'
 
 webpush.setVapidDetails(
   Deno.env.get('VAPID_SUBJECT')!,
@@ -97,8 +98,8 @@ export async function languagesOf(userIds: string[]): Promise<Record<string, Lan
 }
 
 // Keeps the notification in the app's inbox, then sends it to every device of the given people, each in
-// their own language. Returns how many devices it reached; subscriptions the push service no longer knows
-// are dropped.
+// their own language: web push for the browser / home-screen version, Apple or Google for the store app.
+// Returns how many devices it reached; devices the push service no longer knows are dropped.
 export async function sendToUsers(userIds: string[], message: Message, eventId: string | null = null) {
   if (!userIds.length) return 0
   const langs = typeof message === 'function' ? await languagesOf(userIds) : {}
@@ -114,6 +115,18 @@ export async function sendToUsers(userIds: string[], message: Message, eventId: 
   let sent = 0
   await Promise.all(
     (subs ?? []).map(async (s) => {
+      // The App Store / Google Play app: Apple or Google delivers it.
+      if (s.platform === 'ios' || s.platform === 'android') {
+        const token = s.endpoint.slice(s.platform.length + 1)
+        const send = s.platform === 'ios' ? sendApns : sendFcm
+        const result = await send(token, payloadFor(s.user_id), badges[s.user_id]).catch((err) => {
+          console.error(`${s.platform} push failed`, err)
+          return 'failed' as const
+        })
+        if (result === 'sent') sent++
+        if (result === 'gone') await admin.from('push_subscriptions').delete().eq('endpoint', s.endpoint)
+        return
+      }
       try {
         await webpush.sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },

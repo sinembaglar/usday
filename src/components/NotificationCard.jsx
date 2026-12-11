@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Bell, BellOff, Smartphone, TriangleAlert } from 'lucide-react'
-import { enablePush, isIos, isStandalone, pushSupported } from '../lib/push'
+import { Capacitor } from '@capacitor/core'
+import { enablePush, isIos, isStandalone, nativePermission, pushSupported } from '../lib/push'
 import { isNative } from '../lib/native'
 import { t } from '../lib/i18n'
 
 function initialState() {
-  if (isNative) return 'granted' // phone app: notifications come with the store version's push setup
+  if (isNative) return 'checking' // the phone app asks Apple / Google, see below
   if (!pushSupported()) return isIos() && !isStandalone() ? 'install' : 'unsupported'
   return Notification.permission // 'default' | 'granted' | 'denied'
 }
+
+const offText =
+  Capacitor.getPlatform() === 'android'
+    ? () => t('Telefon Ayarlar → Uygulamalar → UsDay → Bildirimler’den açabilirsin.', 'Turn them on in Settings → Apps → UsDay → Notifications.')
+    : () => t('iPhone Ayarlar → Bildirimler → UsDay’den açabilirsin.', 'Turn them on in Settings → Notifications → UsDay.')
 
 function Notice({ Icon, title, text, children }) {
   return (
@@ -30,9 +36,10 @@ export default function NotificationCard({ partnerName, onToast }) {
   const [busy, setBusy] = useState(false)
 
   // Keep this device's subscription fresh once permission was given; say so if it fails. The phone app
-  // has no web push, so there is nothing to renew there.
+  // renews its token at sign-in (startNativePush), so here it only needs to know the permission.
   useEffect(() => {
-    if (state === 'granted' && !isNative) enablePush().catch(() => setState('failed'))
+    if (state === 'checking') nativePermission().then(setState, () => setState('default'))
+    else if (state === 'granted' && !isNative) enablePush().catch(() => setState('failed'))
   }, [state])
 
   async function turnOn() {
@@ -47,7 +54,7 @@ export default function NotificationCard({ partnerName, onToast }) {
     setBusy(false)
   }
 
-  if (state === 'granted') return null
+  if (state === 'granted' || state === 'checking') return null
 
   if (state === 'unsupported') {
     return (
@@ -88,7 +95,7 @@ export default function NotificationCard({ partnerName, onToast }) {
       <Notice
         Icon={BellOff}
         title={t('Bildirimler kapalı', 'Notifications are off')}
-        text={t('iPhone Ayarlar → Bildirimler → UsDay’den açabilirsin.', 'Turn them on in Settings → Notifications → UsDay.')}
+        text={offText()}
       />
     )
   }

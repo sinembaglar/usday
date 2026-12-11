@@ -8,6 +8,7 @@ import { hideSplash, isNative, statusBarText } from './lib/native'
 import { isDark } from './lib/theme'
 import { syncLanguage } from './lib/api'
 import { startPurchases } from './lib/purchases'
+import { startNativePush } from './lib/push'
 import { DEMO_EMAIL } from './lib/constants'
 
 const RETURNING_KEY = 'usday:returning'
@@ -56,6 +57,7 @@ export default function App() {
     if (!user) return
     syncLanguage(user).catch(() => {})
     startPurchases(user.id).catch(() => {})
+    startNativePush().catch(() => {})
     // only when the signed-in person changes, not on every token refresh
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id])

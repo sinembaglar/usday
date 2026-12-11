@@ -4,7 +4,7 @@ import { formatBirthday } from '../lib/birthdays'
 import { supabase } from '../lib/supabase'
 import { calendarToken, deleteAccount, loadBlocks, unblock } from '../lib/api'
 import { getTheme, setTheme } from '../lib/theme'
-import { enablePush, pushSupported, sendTestPush } from '../lib/push'
+import { enablePush, forgetThisDevice, pushSupported, sendTestPush } from '../lib/push'
 import ConnectionSettings from './ConnectionSettings'
 import { isNative, pageUrl } from '../lib/native'
 import { langChoice, setLangChoice, t, upper } from '../lib/i18n'
@@ -351,7 +351,13 @@ export default function SettingsSheet({
               <ChevronRight size={18} className="row-chevron" aria-hidden="true" />
             </button>
           )}
-          <button className="list-row" onClick={() => supabase.auth.signOut()}>
+          <button
+            className="list-row"
+            onClick={async () => {
+              await forgetThisDevice()
+              supabase.auth.signOut()
+            }}
+          >
             <span className="row-icon">
               <LogOut size={18} aria-hidden="true" />
             </span>

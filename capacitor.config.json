@@ -14,6 +14,9 @@
       "launchAutoHide": false,
       "backgroundColor": "#621426",
       "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "banner", "list"]
     }
   }
 }
